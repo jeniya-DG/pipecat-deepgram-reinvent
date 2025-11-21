@@ -3,7 +3,9 @@ image = "markatdaily/deepgram-reinvent:0.1"
 image_credentials = "dockerhub-access"
 secret_set = "deepgram-reinvent-secrets"
 agent_profile = "agent-1x"
-enable_krisp = true
+
+[krisp_viva]
+audio_filter = "tel"
 
 [scaling]
 	min_agents = 1
