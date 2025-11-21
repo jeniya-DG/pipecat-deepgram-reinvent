@@ -6,16 +6,29 @@ import {
   ConversationPanel,
   EventsPanel,
   UserAudioControl,
+  usePipecatEventStream,
 } from '@pipecat-ai/voice-ui-kit';
+import { RTVIEvent } from '@pipecat-ai/client-js';
+import { usePipecatClient } from '@pipecat-ai/client-react';
 
 export const App = ({
   client,
   handleConnect,
   handleDisconnect,
 }: PipecatBaseChildProps) => {
+  const pcClient = usePipecatClient();
+
   useEffect(() => {
     client?.initDevices();
   }, [client]);
+
+  usePipecatEventStream({
+    includeEvents: [RTVIEvent.BotDisconnected],
+    onEvent: async () => {
+      // Disconnect the client when bot disconnects
+      await pcClient?.disconnect();
+    },
+  });
 
   return (
     <div className="flex flex-col w-full h-full">

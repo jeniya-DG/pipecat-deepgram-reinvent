@@ -53,7 +53,31 @@ load_dotenv(override=True)
 
 async def lookup_order_status(params: FunctionCallParams):
     """Look up order status from the pharmacy order data."""
-    order_id = params.arguments.get("order_id", "").strip().upper()
+    order_id_raw = params.arguments.get("order_id", "").strip()
+
+    # Normalize the order ID to handle transcription variations
+    # Convert spelled-out numbers to digits
+    number_words = {
+        "zero": "0",
+        "one": "1",
+        "two": "2",
+        "three": "3",
+        "four": "4",
+        "five": "5",
+        "six": "6",
+        "seven": "7",
+        "eight": "8",
+        "nine": "9",
+    }
+
+    order_id = order_id_raw.upper()
+
+    # Replace spelled-out numbers with digits
+    for word, digit in number_words.items():
+        order_id = order_id.replace(word.upper(), digit)
+
+    # Remove all spaces and common separators
+    order_id = order_id.replace(" ", "").replace("-", "").replace("_", "")
 
     # Load the pharmacy order data
     data_file = Path(__file__).parent / "pharmacy-order-data.json"
