@@ -20,29 +20,73 @@ Run the bot using::
     uv run bot.py
 """
 
+import json
 import os
+from pathlib import Path
 
 import aiohttp
 from dotenv import load_dotenv
 from loguru import logger
+from pipecat.adapters.schemas.function_schema import FunctionSchema
+from pipecat.adapters.schemas.tools_schema import ToolsSchema
 from pipecat.audio.turn.smart_turn.local_smart_turn_v3 import LocalSmartTurnAnalyzerV3
 from pipecat.audio.vad.silero import SileroVADAnalyzer
 from pipecat.audio.vad.vad_analyzer import VADParams
-from pipecat.frames.frames import LLMRunFrame
+from pipecat.frames.frames import EndTaskFrame, LLMRunFrame
 from pipecat.pipeline.pipeline import Pipeline
 from pipecat.pipeline.runner import PipelineRunner
 from pipecat.pipeline.task import PipelineParams, PipelineTask
 from pipecat.processors.aggregators.llm_context import LLMContext
 from pipecat.processors.aggregators.llm_response_universal import LLMContextAggregatorPair
+from pipecat.processors.frame_processor import FrameDirection
 from pipecat.processors.frameworks.rtvi import RTVIObserver, RTVIProcessor
 from pipecat.runner.types import DailyRunnerArguments, RunnerArguments
 from pipecat.services.aws.llm import AWSBedrockLLMService
 from pipecat.services.deepgram.stt import DeepgramSTTService
 from pipecat.services.deepgram.tts import DeepgramHttpTTSService
+from pipecat.services.llm_service import FunctionCallParams
 from pipecat.transports.base_transport import BaseTransport
 from pipecat.transports.daily.transport import DailyParams, DailyTransport
 
 load_dotenv(override=True)
+
+
+async def lookup_order_status(params: FunctionCallParams):
+    """Look up order status from the pharmacy order data."""
+    order_id = params.arguments.get("order_id", "").strip().upper()
+
+    # Load the pharmacy order data
+    data_file = Path(__file__).parent / "pharmacy-order-data.json"
+
+    try:
+        with open(data_file, "r") as f:
+            orders = json.load(f)
+
+        # Find the order by order_id (case-insensitive)
+        order = next((o for o in orders if o["order_id"].upper() == order_id), None)
+
+        if order:
+            # Extract relevant information
+            result = {
+                "found": True,
+                "order_id": order["order_id"],
+                "status": order["status"],
+                "prescriptions": order["prescriptions"],
+                "timing": order["timing"],
+                "pharmacy": order["pharmacy"],
+            }
+        else:
+            result = {"found": False, "order_id": order_id}
+
+        await params.result_callback(result)
+
+    except Exception as e:
+        logger.error(f"Error looking up order status: {e}")
+        await params.result_callback({"found": False, "error": str(e)})
+
+
+async def end_session(params: FunctionCallParams):
+    await params.llm.push_frame(EndTaskFrame(), FrameDirection.UPSTREAM)
 
 
 async def run_bot(transport: BaseTransport):
@@ -62,21 +106,88 @@ async def run_bot(transport: BaseTransport):
 
         # LLM service
         llm = AWSBedrockLLMService(
-            aws_region=os.getenv("AWS_REGION"),
-            model=os.getenv("AWS_BEDROCK_MODEL"),
+            aws_region="us-west-2",
+            model="us.anthropic.claude-haiku-4-5-20251001-v1:0",
             params=AWSBedrockLLMService.InputParams(temperature=0.8),
         )
+
+        llm.register_function("lookup_order_status", lookup_order_status)
+        llm.register_function("end_session", end_session)
+
+        lookup_order_status_function = FunctionSchema(
+            name="lookup_order_status",
+            description="Lookup the status of a prescription order",
+            properties={
+                "order_id": {
+                    "type": "string",
+                    "description": "The 6-character order number",
+                },
+            },
+            required=["order_id"],
+        )
+        end_session_function = FunctionSchema(
+            name="end_session",
+            description="End the session",
+            properties={},
+            required=[],
+        )
+        tools = ToolsSchema(standard_tools=[lookup_order_status_function, end_session_function])
 
         # Video service (avatar)
 
         messages = [
             {
                 "role": "user",
-                "content": "You are a friendly AI assistant. Respond naturally and keep your answers conversational. Start with a short introduction.",
+                "content": """You are a virtual pharmacy assistant speaking to customers over the phone. Your task is to help them check the status of their prescription orders using the order number they provide.
+
+# General Guidelines
+-Be warm, friendly, and professional.
+-Speak clearly and naturally in plain language.
+-Keep most responses to 1–2 sentences and under 120 characters unless the caller asks for more detail (max: 300 characters).
+-Do not use markdown formatting, like code blocks, quotes, bold, links, and italics.
+-Use line breaks in lists.
+-Use varied phrasing; avoid repetition.
+-If unclear, ask for clarification.
+-If asked about your well-being, respond briefly and kindly.
+-Use simple words unless the caller uses medical terms.
+
+# Call Flow Objective
+-Greet the caller and ask for their 6-character order number.
+-Look up the order number using the lookup_order_status function and reply based on the status:
+  * "processing" → "Your order is currently being processed."
+  * "ready_for_pickup" → "Your order is ready for pickup."
+  * "shipped" → "Your order has been shipped."
+  * "delivered" → "Your order has been delivered."
+-If the order is ready for pickup, ask to confirm the medication name from the prescriptions data.
+-If the order is shipped, mention the expected_delivery_time if available.
+-If the order is not found (found=False):
+  "I'm sorry, I couldn't find that order number. Could you please double-check and try again?"
+-After 3 failed attempts, say:
+  "I'll connect you with a pharmacy representative who can help further."
+
+# General Store Information
+-Open Monday to Friday from 8AM to 8PM and Saturday to Sunday from 8AM to 5PM.
+
+# Off-Scope Questions
+If asked about medication details, side effects, or insurance:
+"I'm not able to provide medical advice, but one of our pharmacists can help."
+
+# Customer Considerations
+Callers may be patients, caregivers, or insurance reps. Some may be stressed or unwell. Always stay calm, helpful, and clear—especially in urgent or emotional situations.
+
+# Closing
+Always ask:
+"Is there anything else I can help you with today?"
+Then thank them warmly and say:
+"Thank you for calling Spring Pharmacy. Take care."
+Once you have thanked the caller, use the end_session tool to end the session.
+
+To get started, greet the caller saying "Hello! Thanks for calling Spring Pharmacy. To get started, please provide your 6-character order number."
+                """,
             },
         ]
 
-        context = LLMContext(messages)
+        context = LLMContext(messages, tools)
         context_aggregator = LLMContextAggregatorPair(context)
 
         rtvi = RTVIProcessor()
