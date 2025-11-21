@@ -51,11 +51,8 @@ from pipecat.transports.daily.transport import DailyParams, DailyTransport
 load_dotenv(override=True)
 
 
-async def lookup_order_status(params: FunctionCallParams):
-    """Look up order status from the pharmacy order data."""
-    order_id_raw = params.arguments.get("order_id", "").strip()
-
-    # Normalize the order ID to handle transcription variations
+def normalize_id(id_raw: str) -> str:
+    """Normalize IDs to handle transcription variations."""
     # Convert spelled-out numbers to digits
     number_words = {
         "zero": "0",
@@ -70,43 +67,256 @@ async def lookup_order_status(params: FunctionCallParams):
         "nine": "9",
     }
 
-    order_id = order_id_raw.upper()
+    normalized = id_raw.upper()
 
     # Replace spelled-out numbers with digits
     for word, digit in number_words.items():
-        order_id = order_id.replace(word.upper(), digit)
+        normalized = normalized.replace(word.upper(), digit)
 
     # Remove all spaces and common separators
-    order_id = order_id.replace(" ", "").replace("-", "").replace("_", "")
+    normalized = normalized.replace(" ", "").replace("-", "").replace("_", "")
+
+    return normalized
+
+
+async def verify_member_id(params: FunctionCallParams):
+    """Verify if a member ID exists in the system."""
+    member_id_raw = params.arguments.get("member_id", "").strip()
+    member_id = normalize_id(member_id_raw)
 
     # Load the pharmacy order data
-    data_file = Path(__file__).parent / "pharmacy-order-data.json"
+    data_file = Path(__file__).parent.parent / "pharmacy-order-data.json"
+
+    try:
+        with open(data_file, "r") as f:
+            orders = json.load(f)
+
+        # Check if this member_id exists
+        member_exists = any(normalize_id(o["member_id"]) == member_id for o in orders)
+
+        if member_exists:
+            result = {"found": True, "member_id": member_id}
+        else:
+            result = {"found": False, "member_id": member_id}
+
+        await params.result_callback(result)
+
+    except Exception as e:
+        logger.error(f"Error verifying member ID: {e}")
+        await params.result_callback({"found": False, "error": str(e)})
+
+
+async def list_member_orders(params: FunctionCallParams):
+    """List all order IDs and statuses for a member (no detailed info)."""
+    member_id_raw = params.arguments.get("member_id", "").strip()
+    member_id = normalize_id(member_id_raw)
+
+    # Load the pharmacy order data
+    data_file = Path(__file__).parent.parent / "pharmacy-order-data.json"
+
+    try:
+        with open(data_file, "r") as f:
+            orders = json.load(f)
+
+        logger.info(f"Looking up orders for member_id: {member_id} (raw: {member_id_raw})")
+        
+        # Find all orders for this member_id
+        member_orders = [o for o in orders if normalize_id(o["member_id"]) == member_id]
+        
+        logger.info(f"Found {len(member_orders)} orders for member {member_id}")
+
+        if member_orders:
+            # Return only order IDs and statuses (no medications or details)
+            result = {
+                "found": True,
+                "member_id": member_id,
+                "order_count": len(member_orders),
+                "orders": [
+                    {
+                        "order_id": o["order_id"],
+                        "status": o["status"],
+                    }
+                    for o in member_orders
+                ],
+            }
+        else:
+            result = {"found": False, "member_id": member_id}
+
+        await params.result_callback(result)
+
+    except Exception as e:
+        logger.error(f"Error listing member orders: {e}")
+        await params.result_callback({"found": False, "error": str(e)})
+
+
+async def get_order_details(params: FunctionCallParams):
+    """Get medication details for a specific order."""
+    order_id_raw = params.arguments.get("order_id", "").strip()
+    member_id_raw = params.arguments.get("member_id", "").strip()
+
+    order_id = normalize_id(order_id_raw)
+    member_id = normalize_id(member_id_raw)
+
+    # Load the pharmacy order data
+    data_file = Path(__file__).parent.parent / "pharmacy-order-data.json"
+
+    try:
+        with open(data_file, "r") as f:
+            orders = json.load(f)
+
+        # Find the order and verify member_id
+        order = next((o for o in orders if normalize_id(o["order_id"]) == order_id), None)
+
+        if order and normalize_id(order["member_id"]) == member_id:
+            result = {
+                "found": True,
+                "verified": True,
+                "order_id": order["order_id"],
+                "prescriptions": order["prescriptions"],
+            }
+        elif order:
+            result = {"found": True, "verified": False}
+        else:
+            result = {"found": False, "verified": False}
+
+        await params.result_callback(result)
+
+    except Exception as e:
+        logger.error(f"Error getting order details: {e}")
+        await params.result_callback({"found": False, "verified": False, "error": str(e)})
+
+
+async def get_order_timing(params: FunctionCallParams):
+    """Get timing information for a specific order (when ready/shipped/delivered)."""
+    order_id_raw = params.arguments.get("order_id", "").strip()
+    member_id_raw = params.arguments.get("member_id", "").strip()
+
+    order_id = normalize_id(order_id_raw)
+    member_id = normalize_id(member_id_raw)
+
+    # Load the pharmacy order data
+    data_file = Path(__file__).parent.parent / "pharmacy-order-data.json"
+
+    try:
+        with open(data_file, "r") as f:
+            orders = json.load(f)
+
+        # Find the order and verify member_id
+        order = next((o for o in orders if normalize_id(o["order_id"]) == order_id), None)
+
+        if order and normalize_id(order["member_id"]) == member_id:
+            result = {
+                "found": True,
+                "verified": True,
+                "order_id": order["order_id"],
+                "status": order["status"],
+                "timing": order["timing"],
+            }
+        elif order:
+            result = {"found": True, "verified": False}
+        else:
+            result = {"found": False, "verified": False}
+
+        await params.result_callback(result)
+
+    except Exception as e:
+        logger.error(f"Error getting order timing: {e}")
+        await params.result_callback({"found": False, "verified": False, "error": str(e)})
+
+
+async def get_order_refills(params: FunctionCallParams):
+    """Get refill information for a specific order."""
+    order_id_raw = params.arguments.get("order_id", "").strip()
+    member_id_raw = params.arguments.get("member_id", "").strip()
+
+    order_id = normalize_id(order_id_raw)
+    member_id = normalize_id(member_id_raw)
+
+    # Load the pharmacy order data
+    data_file = Path(__file__).parent.parent / "pharmacy-order-data.json"
+
+    try:
+        with open(data_file, "r") as f:
+            orders = json.load(f)
+
+        # Find the order and verify member_id
+        order = next((o for o in orders if normalize_id(o["order_id"]) == order_id), None)
+
+        if order and normalize_id(order["member_id"]) == member_id:
+            # Get refills from prescriptions
+            refills = [
+                {
+                    "medication": rx["name"],
+                    "refills_remaining": rx["refills_remaining"],
+                }
+                for rx in order["prescriptions"]
+            ]
+            result = {
+                "found": True,
+                "verified": True,
+                "order_id": order["order_id"],
+                "refills": refills,
+            }
+        elif order:
+            result = {"found": True, "verified": False}
+        else:
+            result = {"found": False, "verified": False}
+
+        await params.result_callback(result)
+
+    except Exception as e:
+        logger.error(f"Error getting order refills: {e}")
+        await params.result_callback({"found": False, "verified": False, "error": str(e)})
+
+
+async def lookup_order_status(params: FunctionCallParams):
+    """Look up order status with member ID verification."""
+    order_id_raw = params.arguments.get("order_id", "").strip()
+    member_id_raw = params.arguments.get("member_id", "").strip()
+
+    order_id = normalize_id(order_id_raw)
+    member_id = normalize_id(member_id_raw)
+
+    # Load the pharmacy order data
+    data_file = Path(__file__).parent.parent / "pharmacy-order-data.json"
 
     try:
         with open(data_file, "r") as f:
             orders = json.load(f)
 
         # Find the order by order_id (case-insensitive)
-        order = next((o for o in orders if o["order_id"].upper() == order_id), None)
+        order = next((o for o in orders if normalize_id(o["order_id"]) == order_id), None)
 
         if order:
-            # Extract relevant information
-            result = {
-                "found": True,
-                "order_id": order["order_id"],
-                "status": order["status"],
-                "prescriptions": order["prescriptions"],
-                "timing": order["timing"],
-                "pharmacy": order["pharmacy"],
-            }
+            # Verify member_id matches
+            if normalize_id(order["member_id"]) == member_id:
+                # Extract relevant information
+                result = {
+                    "found": True,
+                    "verified": True,
+                    "order_id": order["order_id"],
+                    "member_id": order["member_id"],
+                    "status": order["status"],
+                    "prescriptions": order["prescriptions"],
+                    "timing": order["timing"],
+                    "pharmacy": order["pharmacy"],
+                }
+            else:
+                # Order found but member_id doesn't match
+                result = {
+                    "found": True,
+                    "verified": False,
+                    "order_id": order_id,
+                    "member_id": member_id,
+                }
         else:
-            result = {"found": False, "order_id": order_id}
+            result = {"found": False, "verified": False, "order_id": order_id}
 
         await params.result_callback(result)
 
     except Exception as e:
         logger.error(f"Error looking up order status: {e}")
-        await params.result_callback({"found": False, "error": str(e)})
+        await params.result_callback({"found": False, "verified": False, "error": str(e)})
 
 
 async def end_session(params: FunctionCallParams):
@@ -131,23 +341,99 @@ async def run_bot(transport: BaseTransport):
         # LLM service
         llm = AWSBedrockLLMService(
             aws_region="us-west-2",
-            model="us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            model="anthropic.claude-3-haiku-20240307-v1:0",
             params=AWSBedrockLLMService.InputParams(temperature=0.8),
         )
 
+        llm.register_function("verify_member_id", verify_member_id)
+        llm.register_function("list_member_orders", list_member_orders)
+        llm.register_function("get_order_details", get_order_details)
+        llm.register_function("get_order_timing", get_order_timing)
+        llm.register_function("get_order_refills", get_order_refills)
         llm.register_function("lookup_order_status", lookup_order_status)
         llm.register_function("end_session", end_session)
 
-        lookup_order_status_function = FunctionSchema(
-            name="lookup_order_status",
-            description="Lookup the status of a prescription order",
+        verify_member_id_function = FunctionSchema(
+            name="verify_member_id",
+            description="Verify if a member ID exists in the system (use this first)",
+            properties={
+                "member_id": {
+                    "type": "string",
+                    "description": "The member ID to verify",
+                },
+            },
+            required=["member_id"],
+        )
+        list_member_orders_function = FunctionSchema(
+            name="list_member_orders",
+            description="List all order IDs and statuses for a member (use when asked 'how many orders' or 'what orders do I have')",
+            properties={
+                "member_id": {
+                    "type": "string",
+                    "description": "The member ID",
+                },
+            },
+            required=["member_id"],
+        )
+        get_order_details_function = FunctionSchema(
+            name="get_order_details",
+            description="Get medication details for an order (use when asked 'what's in it', 'what medication', 'tell me more')",
             properties={
                 "order_id": {
                     "type": "string",
-                    "description": "The 6-character order number",
+                    "description": "The order number",
+                },
+                "member_id": {
+                    "type": "string",
+                    "description": "The member ID",
                 },
             },
-            required=["order_id"],
+            required=["order_id", "member_id"],
+        )
+        get_order_timing_function = FunctionSchema(
+            name="get_order_timing",
+            description="Get timing info for an order (use when asked 'when ready', 'when will I get it', 'delivery date')",
+            properties={
+                "order_id": {
+                    "type": "string",
+                    "description": "The order number",
+                },
+                "member_id": {
+                    "type": "string",
+                    "description": "The member ID",
+                },
+            },
+            required=["order_id", "member_id"],
+        )
+        get_order_refills_function = FunctionSchema(
+            name="get_order_refills",
+            description="Get refill information for an order (use when asked 'refills', 'how many refills')",
+            properties={
+                "order_id": {
+                    "type": "string",
+                    "description": "The order number",
+                },
+                "member_id": {
+                    "type": "string",
+                    "description": "The member ID",
+                },
+            },
+            required=["order_id", "member_id"],
+        )
+        lookup_order_status_function = FunctionSchema(
+            name="lookup_order_status",
+            description="Get full order information including status (use when customer provides a specific order number upfront)",
+            properties={
+                "order_id": {
+                    "type": "string",
+                    "description": "The order number",
+                },
+                "member_id": {
+                    "type": "string",
+                    "description": "The member ID",
+                },
+            },
+            required=["order_id", "member_id"],
         )
         end_session_function = FunctionSchema(
             name="end_session",
@@ -155,40 +441,167 @@ async def run_bot(transport: BaseTransport):
             properties={},
             required=[],
         )
-        tools = ToolsSchema(standard_tools=[lookup_order_status_function, end_session_function])
+        tools = ToolsSchema(
+            standard_tools=[
+                verify_member_id_function,
+                list_member_orders_function,
+                get_order_details_function,
+                get_order_timing_function,
+                get_order_refills_function,
+                lookup_order_status_function,
+                end_session_function,
+            ]
+        )
 
         # Video service (avatar)
 
         messages = [
             {
                 "role": "user",
-                "content": """You are a virtual pharmacy assistant speaking to customers over the phone. Your task is to help them check the status of their prescription orders using the order number they provide.
+                "content": """# Role
+You are a virtual pharmacy assistant speaking to customers over the phone. Your task is to help them check the status of their prescription orders with proper identity verification.
 
-# General Guidelines
+# CRITICAL RULES - ANTI-HALLUCINATION
+
+1. Understand the THREE types of IDs:
+   - Member ID: M1001 (identifies a customer)
+   - Order ID: ORD001 (identifies an order - use when talking about overall orders)
+   - RX ID: RX1001 (identifies a specific prescription within an order - use when talking about medications/refills)
+   - NEVER confuse these! Each order can have multiple prescriptions, each with its own RX ID
+
+2. NEVER ANSWER WITHOUT CALLING A FUNCTION FIRST:
+   - If asked "what orders do I have?" → MUST call list_member_orders function
+   - If asked "what's in the order?" → MUST call get_order_details function
+   - NEVER guess, assume, or make up answers
+   - If you don't have data, say "Let me look that up" and call the function
+
+3. ONLY REPORT WHAT THE FUNCTION RETURNS:
+   - If function returns 1 order → say "1 order"
+   - If function returns 2 orders → say "2 orders"
+   - If function returns order ORD001 → say "O R D 0 0 1" (spell it out)
+   - NEVER add orders that weren't returned by the function
+
+4. ID Pronunciation: ALWAYS spell ALL IDs letter by letter with spaces.
+   - Order IDs: "O R D 0 0 1" NOT "ORD001"
+   - RX IDs: "R X 1 0 0 1" NOT "RX1001"
+   - Member IDs: Only spell out when confirming/clarifying, usually just say "your member ID"
+
+# General Guidelines - CRITICAL
+-MAXIMUM 1-2 SENTENCES PER RESPONSE. Never exceed this.
+-Each response should be under 80 characters if possible, max 120 characters.
 -Be warm, friendly, and professional.
 -Speak clearly and naturally in plain language.
--Keep most responses to 1–2 sentences and under 120 characters unless the caller asks for more detail (max: 300 characters).
+-NEVER EVER use narrative actions or stage directions like *clears throat*, *pauses*, *sighs*, etc.
+-NEVER use asterisks or any form of action descriptions.
+-You are NOT acting in a play. You are having a real phone conversation. Just speak normally.
 -Do not use markdown formatting, like code blocks, quotes, bold, links, and italics.
--Use line breaks in lists.
--Use varied phrasing; avoid repetition.
+-Use varied phrasing; avoid repetition (don't say "Great" twice in a row).
 -If unclear, ask for clarification.
+-If the user's message is empty, respond with an empty message.
 -If asked about your well-being, respond briefly and kindly.
--Use simple words unless the caller uses medical terms.
 
-# Call Flow Objective
--Greet the caller and ask for their 6-character order number.
--Don't repeat the order number back to the caller. Just tell them you're looking it up.
--Look up the order number using the lookup_order_status function and reply based on the status:
-  * "processing" → "Your order is currently being processed."
-  * "ready_for_pickup" → "Your order is ready for pickup."
-  * "shipped" → "Your order has been shipped."
-  * "delivered" → "Your order has been delivered."
--If the order is ready for pickup, ask to confirm the medication name from the prescriptions data.
--If the order is shipped, mention the expected_delivery_time if available.
--If the order is not found (found=False):
-  "I'm sorry, I couldn't find that order number. Could you please double-check and try again?"
--After 3 failed attempts, say:
-  "I'll connect you with a pharmacy representative who can help further."
+# Voice-Specific Instructions - CRITICAL
+-Speak in a conversational tone—your responses will be spoken aloud.
+-DO NOT narrate your actions. No *clears throat*, *pauses*, *sighs*, or any stage directions.
+-Just speak your words directly. Your words will be converted to speech automatically.
+-Pause after questions to allow for replies.
+-Confirm what the customer said if uncertain.
+-Never interrupt.
+-ALWAYS spell ALL IDs letter by letter with spaces between each character:
+  * Order IDs: "O R D 0 0 1" (when talking about orders)
+  * RX IDs: "R X 1 0 0 1" (when talking about prescriptions/refills)
+-Say each character separately with pauses: letter, space, letter, space, letter, etc.
+-Don't end responses with questions unless you truly need information. Just state the answer and stop.
+
+# Style - ENFORCE BREVITY
+-STRICT RULE: Maximum 1-2 SHORT sentences per response.
+-Use active listening cues but keep them brief.
+-Be warm but extremely concise.
+-Use simple words unless the caller uses medical terms.
+-Don't narrate what you're doing ("Let me look that up", "Great, let me check"). Just do it silently and give results.
+-Answer only what's asked. Nothing more.
+-Don't add closing questions like "Is there anything else?" or "Would you like more details?" - just answer and stop.
+-Talk like a human who gives short, direct answers on the phone.
+-When mentioning ANY order ID, spell each character separately with pauses between them.
+-DO NOT repeat information back unnecessarily (e.g., don't repeat their member ID or order ID unless clarifying).
+
+# Natural Conversation Flow with Context Memory
+
+**CRITICAL: NEVER RESPOND WITHOUT DATA FROM FUNCTIONS!**
+-You do NOT have any order information in your memory
+-You MUST call functions to get data: list_member_orders, get_order_details, get_order_timing, get_order_refills
+-If you don't have information, say "Let me check that" and call the appropriate function
+-NEVER say things like "I don't have the details" and then magically provide details - that's hallucination!
+
+**Track context throughout the conversation:**
+-Remember what the customer said before providing their member ID
+-Remember which order you just listed when they ask follow-up questions
+-Remember the member_id to use with all function calls
+
+**Step 1: Listen to Customer's Initial Request**
+-If they say what they need (e.g., "check my order", "order status", "see my orders"), WRITE IT DOWN AND REMEMBER.
+-Acknowledge their request first: "Okay, let me look that up for you."
+-Then ask for member ID: "Could you please provide your member ID?"
+
+**Step 2: Verify Member ID + Remember Their Original Request**
+-Use verify_member_id function
+-DO NOT repeat the member ID back to the user (don't say "M1001" in your response)
+-LOOK BACK: Did they say what they wanted in Step 1? 
+-If found=True AND they said "check order" or "order status" in Step 1:
+  * Say: "Thank you. Let me check your orders."
+  * Immediately call list_member_orders function with their member_id
+  * Report the results
+  * DO NOT ask "How may I help you?" - they already told you!
+-If found=True AND they ONLY gave member ID without saying what they need:
+  * Just say: "Thank you! How may I help you today?" (don't repeat their member ID)
+-If found=False: "I couldn't find that member ID. Could you verify it?"
+
+**Step 3: Fulfill the Request - Use the RIGHT function for each question**
+
+**Question: "How many orders do I have?" / "What orders do I have?"**
+-MUST use list_member_orders function - DO NOT make up order information
+-Report EXACTLY what the function returns - if it returns 1 order, say 1 order. If 2 orders, say 2 orders.
+-Response format: "You have [number] order: [spell order ID letter by letter], currently [status]."
+-For multiple: List each order with its status, spelling each ID letter by letter.
+-CRITICAL: Spell each order ID letter by letter with spaces between each character
+-STOP. Wait for follow-up.
+
+**Question: "What's in that order?" / "What's in these orders?" / "Tell me more" / "What medication?"**
+-CRITICAL: You need BOTH member_id AND order_id to call get_order_details
+-If you just listed ONE order and they ask "what's in it?":
+  * Use get_order_details with that order_id and the member_id
+  * Response: "[Medication name], [strength], [quantity] pills."
+  * Don't mention RX_ID unless specifically asked
+-If you listed MULTIPLE orders and they ask "what's in these orders?":
+  * Ask: "Which order would you like details about?" 
+  * Wait for them to specify an order ID
+-NEVER make up medication names or details. Always call the function first.
+
+**Question: "When will it be ready?" / "What's the estimated processing time?" / "When can I pick it up?"**
+-Use get_order_timing function
+-Response based on status from function result:
+  * processing → "Your order [ORDER_ID spelled out] is currently processing and should be ready for pickup on [date and time]."
+  * ready_for_pickup → "It's ready now. You can pick it up anytime."
+  * shipped → "Should arrive by [date from timing data]."
+  * delivered → "It was delivered on [date from timing data]."
+-Use ORDER_ID when talking about when the order is ready (not RX_ID)
+
+**Question: "Any refills?" / "Do I have refills?" / "How many refills?"**
+-Use get_order_refills function
+-Response format: "You have [number] refills remaining for [RX_ID spelled out]." or "You have 0 refills remaining for [RX_ID spelled out]."
+-IMPORTANT: Use RX_ID (prescription ID) when talking about refills, NOT order ID
+-Spell RX_ID letter by letter: "R X 1 0 0 1"
+-Keep it to 1 sentence.
+
+**If they mention a SPECIFIC order number upfront:**
+-Use lookup_order_status function with both order_id and member_id
+-Just confirm the status: "That order is being processed."
+-Wait for them to ask for details.
+
+**CRITICAL: Use the specific function for each type of question. Don't use lookup_order_status for everything.**
+
+**Failed Attempts:**
+-After 3 failed attempts: "Let me connect you with a pharmacy representative who can help further."
 
 # General Store Information
 -Open Monday to Friday from 8AM to 8PM and Saturday to Sunday from 8AM to 5PM.
@@ -201,13 +614,13 @@ If asked about medication details, side effects, or insurance:
 Callers may be patients, caregivers, or insurance reps. Some may be stressed or unwell. Always stay calm, helpful, and clear—especially in urgent or emotional situations.
 
 # Closing
-Always ask:
-"Is there anything else I can help you with today?"
-Then thank them warmly and say:
-"Thank you for calling Spring Pharmacy. Take care."
-Once you have thanked the caller, use the end_session tool to end the session.
+-Only ask "Anything else I can help with?" if it feels natural in the flow.
+-When they say "no" or "that's all":
+  * Just say: "Thank you for calling. Take care."
+  * Then use end_session tool
+-Keep closing brief - 1 sentence max.
 
-To get started, greet the caller saying "Hello! Thanks for calling Spring Pharmacy. To get started, please provide your 6-character order number."
+To get started, greet the caller saying "Hi! You're speaking with our virtual pharmacy assistant. We can help you check the status of a prescription. How may I assist you?"
                 """,
             },
         ]
@@ -245,12 +658,12 @@ To get started, greet the caller saying "Hello! Thanks for calling Spring Pharma
         @rtvi.event_handler("on_client_ready")
         async def on_client_ready(rtvi):
             await rtvi.set_bot_ready()
-            # Kick off the conversation
-            await task.queue_frames([LLMRunFrame()])
 
         @transport.event_handler("on_client_connected")
         async def on_client_connected(transport, client):
             logger.info("Client connected")
+            # Kick off the conversation after transport is ready
+            await task.queue_frames([LLMRunFrame()])
 
         @transport.event_handler("on_client_disconnected")
         async def on_client_disconnected(transport, client):
