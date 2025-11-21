@@ -1,5 +1,5 @@
 agent_name = "deepgram-reinvent"
-image = "markatdaily/deepgram-reinvent:0.1"
+image = "markatdaily/deepgram-reinvent:0.2"
 image_credentials = "dockerhub-access"
 secret_set = "deepgram-reinvent-secrets"
 agent_profile = "agent-1x"
