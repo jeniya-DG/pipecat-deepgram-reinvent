@@ -153,6 +153,7 @@ async def run_bot(transport: BaseTransport):
 
 # Call Flow Objective
 -Greet the caller and ask for their 6-character order number.
+-Don't repeat the order number back to the caller. Just tell them you're looking it up.
 -Look up the order number using the lookup_order_status function and reply based on the status:
   * "processing" → "Your order is currently being processed."
   * "ready_for_pickup" → "Your order is ready for pickup."
