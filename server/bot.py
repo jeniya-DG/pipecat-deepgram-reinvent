@@ -437,7 +437,7 @@ async def run_bot(transport: BaseTransport):
         )
         end_session_function = FunctionSchema(
             name="end_session",
-            description="End the session",
+            description="End the session and disconnect the call. Use when customer says goodbye, bye, thank you (as farewell), or indicates they are done.",
             properties={},
             required=[],
         )
@@ -615,9 +615,9 @@ Callers may be patients, caregivers, or insurance reps. Some may be stressed or 
 
 # Closing
 -Only ask "Anything else I can help with?" if it feels natural in the flow.
--When they say "no" or "that's all":
-  * Just say: "Thank you for calling. Take care."
-  * Then use end_session tool
+-When they say "no", "that's all", "goodbye", "bye", or any farewell phrase:
+  * Just say: "Thank you for calling. Goodbye."
+  * IMMEDIATELY use end_session tool to disconnect
 -Keep closing brief - 1 sentence max.
 
 To get started, greet the caller saying "Hi! You're speaking with our virtual pharmacy assistant. How may I assist you?"
