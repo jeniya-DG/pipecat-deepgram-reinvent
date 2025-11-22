@@ -341,7 +341,7 @@ async def run_bot(transport: BaseTransport):
         # LLM service
         llm = AWSBedrockLLMService(
             aws_region="us-west-2",
-            model="anthropic.claude-3-haiku-20240307-v1:0",
+            model="us.anthropic.claude-haiku-4-5-20251001-v1:0",
             params=AWSBedrockLLMService.InputParams(temperature=0.8),
         )
 
@@ -620,7 +620,7 @@ Callers may be patients, caregivers, or insurance reps. Some may be stressed or 
   * Then use end_session tool
 -Keep closing brief - 1 sentence max.
 
-To get started, greet the caller saying "Hi! You're speaking with our virtual pharmacy assistant. We can help you check the status of a prescription. How may I assist you?"
+To get started, greet the caller saying "Hi! You're speaking with our virtual pharmacy assistant. How may I assist you?"
                 """,
             },
         ]
