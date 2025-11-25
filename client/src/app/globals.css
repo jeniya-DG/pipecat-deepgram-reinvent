@@ -1,1 +1,141 @@
 @import '@pipecat-ai/voice-ui-kit/styles';
+
+/* Override Pipecat UI Kit styles - Deepgram Playground Style */
+:root {
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --card: #18181b;
+  --card-foreground: #ffffff;
+  --primary: #d946ef;
+  --primary-foreground: #ffffff;
+  --secondary: #27272a;
+  --secondary-foreground: #ffffff;
+  --muted: #27272a;
+  --muted-foreground: #71717a;
+  --accent: #27272a;
+  --accent-foreground: #ffffff;
+  --border: rgba(113, 113, 122, 0.2);
+}
+
+/* Force dark background for all Pipecat components */
+[data-theme="dark"] {
+  --background: #0a0a0a;
+  --card: #18181b;
+  --primary: #d946ef;
+}
+
+/* Custom Scrollbar - Minimal Style */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #0a0a0a;
+  border: 1px solid rgba(113, 113, 122, 0.1);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(168, 146, 255, 0.6);
+  border-radius: 4px;
+  border: 1px solid rgba(168, 146, 255, 0.3);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 146, 255, 0.8);
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(168, 146, 255, 0.6) #0a0a0a;
+}
+
+/* Micro-interactions - Bounce Animation for Status Chips */
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+/* Fade in for chat messages */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hide unwanted UI elements */
+button[aria-label*="audio"] {
+  display: none !important;
+}
+
+/* Hide any floating audio controls */
+div[style*="position: fixed"][style*="bottom"] {
+  display: none !important;
+}
+
+/* Style Connect Button - Monochrome with Magenta Accent */
+.connect-button-wrapper button {
+  background: rgba(39, 39, 42, 0.5) !important;
+  border: 1px solid rgba(113, 113, 122, 0.2) !important;
+  color: #ffffff !important;
+  transition: all 0.25s ease !important;
+  font-size: 0.875rem !important;
+  padding: 0.5rem 1rem !important;
+}
+
+.connect-button-wrapper button:hover {
+  background: rgba(63, 63, 70, 0.7) !important;
+  border-color: rgba(168, 146, 255, 0.4) !important;
+  box-shadow: 0 0 12px rgba(168, 146, 255, 0.2) !important;
+}
+
+.connect-button-wrapper button[data-state="connected"],
+.connect-button-wrapper button[data-connected="true"] {
+  background: rgba(168, 146, 255, 0.1) !important;
+  border-color: rgba(168, 146, 255, 0.4) !important;
+  color: #A892FF !important;
+}
+
+/* Chat message styling - Enhanced bubbles */
+[class*="message"] div[class*="content"],
+[class*="Message"] > div {
+  animation: fadeSlideIn 0.3s ease-out !important;
+  padding: 12px 16px !important;
+  border-radius: 12px !important;
+  margin: 8px 0 !important;
+  max-width: 85% !important;
+}
+
+/* User messages - right aligned with color */
+[class*="message"][class*="user"] div[class*="content"],
+[class*="Message-user"] > div {
+  background: rgba(168, 146, 255, 0.12) !important;
+  margin-left: auto !important;
+  margin-right: 12px !important;
+  border: 1px solid rgba(168, 146, 255, 0.2) !important;
+}
+
+/* Assistant messages - left aligned with different color */
+[class*="message"][class*="bot"] div[class*="content"],
+[class*="message"][class*="assistant"] div[class*="content"],
+[class*="Message-bot"] > div,
+[class*="Message-assistant"] > div {
+  background: rgba(113, 113, 122, 0.12) !important;
+  margin-left: 12px !important;
+  margin-right: auto !important;
+  border: 1px solid rgba(113, 113, 122, 0.2) !important;
+}

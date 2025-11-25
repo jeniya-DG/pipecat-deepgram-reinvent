@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Pipecat bot for the Deepgram re:Invent demo"
 requires-python = ">=3.10"
 dependencies = [
-    "pipecat-ai[aws,daily,deepgram,local-smart-turn-v3,runner,silero]",
+    "pipecat-ai[aws,daily,deepgram,local-smart-turn-v3,runner,silero,smallwebrtc]",
     "pipecatcloud",
 ]
 

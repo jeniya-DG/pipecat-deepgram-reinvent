@@ -14,7 +14,7 @@ import { App } from './components/App';
 
 export default function Home() {
   return (
-    <ThemeProvider defaultTheme="terminal" disableStorage>
+    <ThemeProvider defaultTheme="dark" disableStorage>
       <FullScreenContainer>
         <PipecatAppBase
           transportType="daily"
