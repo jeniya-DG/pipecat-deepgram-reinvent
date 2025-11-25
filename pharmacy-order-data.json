@@ -15,14 +15,14 @@
       "ready_at": null,
       "shipped_at": null,
       "delivered_at": null,
-      "expected_pickup_time": "2025-02-20T10:00:00",
+      "expected_pickup_time": "2025-12-06T10:00",
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-001",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -39,17 +39,17 @@
       }
     ],
     "timing": {
-      "ready_at": "2025-02-18T09:15:00",
+      "ready_at": "2025-12-06T09:15",
       "shipped_at": null,
       "delivered_at": null,
-      "expected_pickup_time": "2025-02-18T20:00:00",
+      "expected_pickup_time": "2025-12-07T20:00",
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-001",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -75,8 +75,8 @@
     "pharmacy": {
       "store_id": "SPR-002",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -95,15 +95,15 @@
     "timing": {
       "ready_at": null,
       "shipped_at": "2025-02-10T11:00:00",
-      "delivered_at": "2025-02-12T13:45:00",
+      "delivered_at": "2025-11-24T13:45",
       "expected_pickup_time": null,
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-002",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -123,14 +123,14 @@
       "ready_at": null,
       "shipped_at": null,
       "delivered_at": null,
-      "expected_pickup_time": "2025-02-21T09:30:00",
+      "expected_pickup_time": "2025-12-08T09:30",
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-003",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -147,17 +147,17 @@
       }
     ],
     "timing": {
-      "ready_at": "2025-02-18T14:10:00",
+      "ready_at": "2025-12-07T14:10",
       "shipped_at": null,
       "delivered_at": null,
-      "expected_pickup_time": "2025-02-18T19:30:00",
+      "expected_pickup_time": "2025-12-09T19:30",
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-003",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -175,16 +175,16 @@
     ],
     "timing": {
       "ready_at": null,
-      "shipped_at": "2025-02-16T16:20:00",
+      "shipped_at": "2025-11-26T16:20:00",
       "delivered_at": null,
       "expected_pickup_time": null,
-      "expected_delivery_time": "2025-02-20T10:30:00"
+      "expected_delivery_time": "2025-12-09T10:30:00"
     },
     "pharmacy": {
       "store_id": "SPR-004",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -202,16 +202,16 @@
     ],
     "timing": {
       "ready_at": null,
-      "shipped_at": "2025-02-09T13:00:00",
-      "delivered_at": "2025-02-11T09:25:00",
+      "shipped_at": "2025-11-29T13:00:00",
+      "delivered_at": "2025-12-12T09:25",
       "expected_pickup_time": null,
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-004",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -231,14 +231,14 @@
       "ready_at": null,
       "shipped_at": null,
       "delivered_at": null,
-      "expected_pickup_time": "2025-02-22T11:45:00",
+      "expected_pickup_time": "2025-12-10T11:45",
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-001",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -255,21 +255,20 @@
       }
     ],
     "timing": {
-      "ready_at": "2025-02-18T08:50:00",
+      "ready_at": "2025-12-08T08:50",
       "shipped_at": null,
       "delivered_at": null,
-      "expected_pickup_time": "2025-02-18T18:00:00",
+      "expected_pickup_time": "2025-12-08T09:00",
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-002",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
-
   {
     "order_id": "ORD011",
     "member_id": "M1011",
@@ -284,16 +283,16 @@
     ],
     "timing": {
       "ready_at": null,
-      "shipped_at": "2025-02-15T14:10:00",
+      "shipped_at": "2025-11-25T14:10:00",
       "delivered_at": null,
       "expected_pickup_time": null,
-      "expected_delivery_time": "2025-02-19T09:00:00"
+      "expected_delivery_time": "2025-12-19T09:00:00"
     },
     "pharmacy": {
       "store_id": "SPR-003",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -311,16 +310,16 @@
     ],
     "timing": {
       "ready_at": null,
-      "shipped_at": "2025-02-08T10:00:00",
-      "delivered_at": "2025-02-10T15:20:00",
+      "shipped_at": "2025-11-28T10:00:00",
+      "delivered_at": "2025-12-26T15:20",
       "expected_pickup_time": null,
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-003",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -340,14 +339,14 @@
       "ready_at": null,
       "shipped_at": null,
       "delivered_at": null,
-      "expected_pickup_time": "2025-02-23T13:00:00",
+      "expected_pickup_time": "2025-12-12T13:00",
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-004",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -364,17 +363,17 @@
       }
     ],
     "timing": {
-      "ready_at": "2025-02-19T11:05:00",
+      "ready_at": "2025-12-09T11:05",
       "shipped_at": null,
       "delivered_at": null,
-      "expected_pickup_time": "2025-02-19T19:00:00",
+      "expected_pickup_time": "2025-12-09T12:00",
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-004",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -400,8 +399,8 @@
     "pharmacy": {
       "store_id": "SPR-001",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -420,15 +419,15 @@
     "timing": {
       "ready_at": null,
       "shipped_at": "2025-02-07T12:30:00",
-      "delivered_at": "2025-02-09T16:10:00",
+      "delivered_at": "2025-11-27T16:10",
       "expected_pickup_time": null,
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-001",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -448,14 +447,14 @@
       "ready_at": null,
       "shipped_at": null,
       "delivered_at": null,
-      "expected_pickup_time": "2025-02-24T10:20:00",
+      "expected_pickup_time": "2025-12-07T10:20",
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-002",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -472,17 +471,17 @@
       }
     ],
     "timing": {
-      "ready_at": "2025-02-19T15:30:00",
+      "ready_at": "2025-12-10T15:30",
       "shipped_at": null,
       "delivered_at": null,
-      "expected_pickup_time": "2025-02-19T20:00:00",
+      "expected_pickup_time": "2025-12-08T20:00",
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-002",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -508,8 +507,8 @@
     "pharmacy": {
       "store_id": "SPR-003",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -528,19 +527,18 @@
     "timing": {
       "ready_at": null,
       "shipped_at": "2025-02-06T09:10:00",
-      "delivered_at": "2025-02-08T13:35:00",
+      "delivered_at": "2025-11-28T13:35",
       "expected_pickup_time": null,
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-003",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
-
   {
     "order_id": "ORD021",
     "member_id": "M1021",
@@ -557,14 +555,14 @@
       "ready_at": null,
       "shipped_at": null,
       "delivered_at": null,
-      "expected_pickup_time": "2025-02-25T09:45:00",
+      "expected_pickup_time": "2025-12-09T09:45",
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-004",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -581,17 +579,17 @@
       }
     ],
     "timing": {
-      "ready_at": "2025-02-20T10:30:00",
+      "ready_at": "2025-12-11T10:30",
       "shipped_at": null,
       "delivered_at": null,
-      "expected_pickup_time": "2025-02-20T19:30:00",
+      "expected_pickup_time": "2025-12-10T19:30",
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-004",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -617,8 +615,8 @@
     "pharmacy": {
       "store_id": "SPR-001",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -637,19 +635,18 @@
     "timing": {
       "ready_at": null,
       "shipped_at": "2025-02-05T11:45:00",
-      "delivered_at": "2025-02-07T09:20:00",
+      "delivered_at": "2025-11-29T09:20",
       "expected_pickup_time": null,
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-001",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
-
   {
     "order_id": "ORD025",
     "member_id": "M1025",
@@ -666,14 +663,14 @@
       "ready_at": null,
       "shipped_at": null,
       "delivered_at": null,
-      "expected_pickup_time": "2025-02-26T12:00:00",
+      "expected_pickup_time": "2025-12-11T12:00",
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-002",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -690,17 +687,17 @@
       }
     ],
     "timing": {
-      "ready_at": "2025-02-20T13:40:00",
+      "ready_at": "2025-12-12T13:40",
       "shipped_at": null,
       "delivered_at": null,
-      "expected_pickup_time": "2025-02-20T20:00:00",
+      "expected_pickup_time": "2025-12-12T20:00",
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-002",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -726,8 +723,8 @@
     "pharmacy": {
       "store_id": "SPR-003",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -746,19 +743,18 @@
     "timing": {
       "ready_at": null,
       "shipped_at": "2025-02-04T15:30:00",
-      "delivered_at": "2025-02-06T11:40:00",
+      "delivered_at": "2025-11-30T11:40",
       "expected_pickup_time": null,
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-003",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
-
   {
     "order_id": "ORD029",
     "member_id": "M1029",
@@ -775,14 +771,14 @@
       "ready_at": null,
       "shipped_at": null,
       "delivered_at": null,
-      "expected_pickup_time": "2025-02-27T14:15:00",
+      "expected_pickup_time": "2025-12-06T14:15",
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-004",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -799,21 +795,20 @@
       }
     ],
     "timing": {
-      "ready_at": "2025-02-21T09:35:00",
+      "ready_at": "2025-12-06T09:35",
       "shipped_at": null,
       "delivered_at": null,
-      "expected_pickup_time": "2025-02-21T18:45:00",
+      "expected_pickup_time": "2025-12-07T18:45",
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-004",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
-
   {
     "order_id": "ORD031",
     "member_id": "M1031",
@@ -836,8 +831,8 @@
     "pharmacy": {
       "store_id": "SPR-001",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -856,19 +851,18 @@
     "timing": {
       "ready_at": null,
       "shipped_at": "2025-02-03T12:20:00",
-      "delivered_at": "2025-02-05T10:50:00",
+      "delivered_at": "2025-11-24T10:50",
       "expected_pickup_time": null,
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-001",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
-
   {
     "order_id": "ORD033",
     "member_id": "M1033",
@@ -885,14 +879,14 @@
       "ready_at": null,
       "shipped_at": null,
       "delivered_at": null,
-      "expected_pickup_time": "2025-02-28T11:30:00",
+      "expected_pickup_time": "2025-12-08T11:30",
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-002",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -909,21 +903,20 @@
       }
     ],
     "timing": {
-      "ready_at": "2025-02-21T14:00:00",
+      "ready_at": "2025-12-07T14:00",
       "shipped_at": null,
       "delivered_at": null,
-      "expected_pickup_time": "2025-02-21T20:00:00",
+      "expected_pickup_time": "2025-12-09T20:00",
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-002",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
-
   {
     "order_id": "DFW2JS",
     "member_id": "M3948201",
@@ -937,17 +930,17 @@
       }
     ],
     "timing": {
-      "ready_at": "2025-02-18T10:15:00",
+      "ready_at": "2025-12-08T10:15",
       "shipped_at": null,
       "delivered_at": null,
-      "expected_pickup_time": "2025-02-18T20:00:00",
+      "expected_pickup_time": "2025-12-10T20:00",
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-001",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -973,12 +966,11 @@
     "pharmacy": {
       "store_id": "SPR-001",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
-
   {
     "order_id": "ORD037",
     "member_id": "M1037",
@@ -994,15 +986,15 @@
     "timing": {
       "ready_at": null,
       "shipped_at": "2025-02-02T10:00:00",
-      "delivered_at": "2025-02-04T09:30:00",
+      "delivered_at": "2025-11-25T09:30",
       "expected_pickup_time": null,
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-003",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -1022,14 +1014,14 @@
       "ready_at": null,
       "shipped_at": null,
       "delivered_at": null,
-      "expected_pickup_time": "2025-03-01T10:40:00",
+      "expected_pickup_time": "2025-12-11T10:40",
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-003",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -1046,21 +1038,20 @@
       }
     ],
     "timing": {
-      "ready_at": "2025-02-22T09:10:00",
+      "ready_at": "2025-12-09T09:10",
       "shipped_at": null,
       "delivered_at": null,
-      "expected_pickup_time": "2025-02-22T19:10:00",
+      "expected_pickup_time": "2025-12-12T19:10",
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-004",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
-
   {
     "order_id": "ORD040",
     "member_id": "M1040",
@@ -1083,12 +1074,11 @@
     "pharmacy": {
       "store_id": "SPR-004",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
-
   {
     "order_id": "ORD041",
     "member_id": "M1041",
@@ -1104,15 +1094,15 @@
     "timing": {
       "ready_at": null,
       "shipped_at": "2025-02-01T11:30:00",
-      "delivered_at": "2025-02-03T10:00:00",
+      "delivered_at": "2025-11-26T10:00",
       "expected_pickup_time": null,
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-001",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -1132,18 +1122,17 @@
       "ready_at": null,
       "shipped_at": null,
       "delivered_at": null,
-      "expected_pickup_time": "2025-03-02T09:20:00",
+      "expected_pickup_time": "2025-12-06T09:20",
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-002",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
-
   {
     "order_id": "ORD043",
     "member_id": "M1043",
@@ -1157,17 +1146,17 @@
       }
     ],
     "timing": {
-      "ready_at": "2025-02-23T11:00:00",
+      "ready_at": "2025-12-10T11:00",
       "shipped_at": null,
       "delivered_at": null,
-      "expected_pickup_time": "2025-02-23T19:00:00",
+      "expected_pickup_time": "2025-12-07T19:00",
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-003",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -1193,12 +1182,11 @@
     "pharmacy": {
       "store_id": "SPR-004",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
-
   {
     "order_id": "ORD045",
     "member_id": "M1045",
@@ -1214,15 +1202,15 @@
     "timing": {
       "ready_at": null,
       "shipped_at": "2025-01-31T10:40:00",
-      "delivered_at": "2025-02-02T12:30:00",
+      "delivered_at": "2025-11-27T12:30",
       "expected_pickup_time": null,
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-001",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -1242,18 +1230,17 @@
       "ready_at": null,
       "shipped_at": null,
       "delivered_at": null,
-      "expected_pickup_time": "2025-03-03T13:10:00",
+      "expected_pickup_time": "2025-12-08T13:10",
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-002",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
-
   {
     "order_id": "ORD047",
     "member_id": "M1047",
@@ -1267,17 +1254,17 @@
       }
     ],
     "timing": {
-      "ready_at": "2025-02-24T09:50:00",
+      "ready_at": "2025-12-11T09:50",
       "shipped_at": null,
       "delivered_at": null,
-      "expected_pickup_time": "2025-02-24T18:50:00",
+      "expected_pickup_time": "2025-12-09T18:50",
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-003",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -1303,12 +1290,11 @@
     "pharmacy": {
       "store_id": "SPR-004",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
-
   {
     "order_id": "ORD049",
     "member_id": "M1049",
@@ -1324,15 +1310,15 @@
     "timing": {
       "ready_at": null,
       "shipped_at": "2025-01-30T09:15:00",
-      "delivered_at": "2025-02-01T10:45:00",
+      "delivered_at": "2025-11-28T10:45",
       "expected_pickup_time": null,
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-001",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   },
@@ -1352,14 +1338,14 @@
       "ready_at": null,
       "shipped_at": null,
       "delivered_at": null,
-      "expected_pickup_time": "2025-03-04T11:55:00",
+      "expected_pickup_time": "2025-12-10T11:55",
       "expected_delivery_time": null
     },
     "pharmacy": {
       "store_id": "SPR-002",
       "hours": {
-        "weekday_hours": "8AM–8PM",
-        "weekend_hours": "8AM–5PM"
+        "weekday_hours": "8AM\u20138PM",
+        "weekend_hours": "8AM\u20135PM"
       }
     }
   }
